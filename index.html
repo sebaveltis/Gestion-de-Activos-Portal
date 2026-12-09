@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestión de Activos · Veltis</title>
+<meta name="claude:search" content="Portal de entrada de la Gerencia de Activos con accesos a las páginas de puestas en marcha, arriendos, estados de pago, venta de activos, compromisos del equipo y pendientes personales. Incluye enlaces a sistemas relacionados y la tabla de tareas programadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --head:#212721; --accent:#FFBF3F; --gold:#B07E0E; --text:#4A4F4A; --ink:#212721;
+  --bg:#FBFBF9; --surface:#FFFFFF; --line:#E3E3DC; --muted:#7A7F7A; --chip:#F3F1E8;
+  --on-head:#FBFBF9;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --head:#161A16; --accent:#FFBF3F; --gold:#D9A43A; --text:#C9CCC6; --ink:#F2F2EC;
+    --bg:#1C211C; --surface:#242A24; --line:#343B34; --muted:#9AA096; --chip:#2C332C;
+    --on-head:#FBFBF9; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --head:#161A16; --accent:#FFBF3F; --gold:#D9A43A; --text:#C9CCC6; --ink:#F2F2EC;
+  --bg:#1C211C; --surface:#242A24; --line:#343B34; --muted:#9AA096; --chip:#2C332C;
+  --on-head:#FBFBF9; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;color:var(--ink);margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+
+
+header.top{background:var(--head);color:var(--on-head);border-bottom:4px solid var(--accent)}
+header.top .wrap{padding-top:28px;padding-bottom:30px}
+header.top h1{color:var(--on-head);font-size:clamp(28px,5vw,42px);font-weight:700;letter-spacing:-.01em;margin-top:14px}
+header.top p{margin:6px 0 0;color:#C9CCC6;max-width:60ch}
+.brand{display:flex;align-items:center;gap:10px;font:600 14px/1 "Space Grotesk",sans-serif;color:var(--accent)}
+.brand i{display:inline-block;width:14px;height:14px;background:var(--accent);transform:skewX(-14deg)}
+
+
+
+/* Ciclo */
+section{padding:34px 0 6px}
+section h2{font-size:21px;font-weight:600;margin-bottom:4px}
+section .lead{margin:0 0 18px;color:var(--muted)}
+.cy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cy-s{position:relative;padding:18px 16px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.cy-s:last-child{border-right:0}
+.cy-s:not(:last-child)::after{content:"";position:absolute;right:-7px;top:26px;width:12px;height:12px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:1}
+.cy-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--head);color:var(--accent);font:700 13px/1 "Space Grotesk",sans-serif}
+.cy-h{font:700 16px/1.2 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+a.cy-h:hover,a.cy-h:focus-visible{color:var(--gold);text-decoration:underline}
+.cy-d{font-size:13px;color:var(--muted)}
+.cy-s ul{margin:4px 0 0;padding:0 0 0 16px;font-size:12.5px;color:var(--text)}
+.cy-s ul li{margin:2px 0}
+.cy-s ul a{color:var(--ink)}
+.cy-t{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px}
+.cy-tl{font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-right:4px}
+.cy-t a{color:var(--ink);font-weight:600}
+.cy-dot{color:var(--muted)}
+@media (max-width:820px){.cy{grid-template-columns:1fr}.cy-s{border-right:0;border-bottom:1px solid var(--line)}.cy-s:last-child{border-bottom:0}.cy-s:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-7px;transform:rotate(135deg)}}
+.cycle{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;overflow-x:auto}
+.lane{display:flex;align-items:center;gap:0;min-width:max-content;margin:6px 0}
+.lane + .lane{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.node{display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;min-width:132px;background:var(--surface);color:var(--ink)}
+.node small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.node b{font:600 14px/1.2 "Space Grotesk",sans-serif}
+a.node:hover,a.node:focus-visible{background:var(--accent);border-color:var(--accent);color:#212721}
+a.node:hover small,a.node:focus-visible small{color:#4A4F4A}
+.node.ext{border-style:dashed;border-color:var(--muted);color:var(--text)}
+.arrow{width:38px;height:2px;background:var(--gold);position:relative;flex:none}
+.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--gold);border-right:0}
+.lane-tag{font:500 12px/1 Inter,sans-serif;color:var(--gold);margin-right:14px;width:92px;flex:none}
+
+/* Tarjetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.sub{font:600 13px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.card.main{border-left:4px solid var(--accent)}
+.card h3{font-size:17px;font-weight:600}
+.card p{margin:0;font-size:14px;flex:1}
+.card .src{font-size:12px;color:var(--muted)}
+.btn{align-self:flex-start;display:inline-block;text-decoration:none;font:600 14px/1 "Space Grotesk",sans-serif;background:var(--head);color:var(--on-head);padding:10px 16px;border-radius:8px;border:0}
+.btn:hover,.btn:focus-visible{background:var(--accent);color:#212721}
+.btn[aria-disabled="true"]{background:var(--chip);color:var(--muted);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Tabla */
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px/1.3 "Space Grotesk",sans-serif;color:var(--ink);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td.h{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+.st{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--gold);font-weight:600;white-space:nowrap}
+footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
+@media (max-width:560px){.lane-tag{width:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><i></i>Grupo Veltis · Subgerencia Flota</div>
+    <h1>Gestión de Activos</h1>
+    <p>Punto de entrada a los controles de puestas en marcha, arriendo, EDP, venta de activos y tareas del equipo.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="accesos">
+    <h2 id="accesos">Accesos</h2>
+    <p class="lead">Páginas de control del equipo y sistemas relacionados.</p>
+    <div class="grid">
+      <article class="card main">
+        <h3>Estados de Pago</h3>
+        <p>Estados de pago 2026 por proveedor, horas extras, horómetros y alertas.</p>
+        <a class="btn" href="estados-de-pago.html" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card main">
+        <h3>Arriendos</h3>
+        <p>Solicitudes de faena, cotizaciones ECO-01, cuadro comparativo, documentación y retiro.</p>
+        <a class="btn" href="arriendos.html" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card main">
+        <h3>Compromisos del Equipo</h3>
+        <p>Tareas únicas y mensuales del equipo, sincronizadas hacia Planner.</p>
+        <a class="btn" href="compromisos-del-equipo.html" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card main">
+        <h3>Puestas en Marcha</h3>
+        <p>Contratos nuevos: CECO, equipos, alternativas CAPEX, OPEX o propios, enlace y costo vs provisión.</p>
+        <a class="btn" href="puestas-en-marcha.html" target="_blank" rel="noopener">Abrir</a>
+      </article>
+    </div>
+    <h3 class="sub">Sistemas relacionados</h3>
+    <div class="grid4">
+      <article class="card">
+        <h3>Solicitudes de arriendo</h3>
+        <p>Lista oficial "Solicitud arriendo Flota Pesada", donde la faena ingresa cada pedido.</p>
+        <span class="src">SharePoint</span>
+        <a class="btn" href="https://ferrovialchile.sharepoint.com/sites/GestionFlota/Lists/Solicitud%20arriendo%20Flota%20Pesada/AllItems.aspx" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card">
+        <h3>Documental de Activos</h3>
+        <p>Documentación de cada activo arrendado o propio.</p>
+        <span class="src">Netlify</span>
+        <a class="btn" href="https://control-documental-activos.netlify.app/" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card">
+        <h3>Archivo Documental</h3>
+        <p>Carpetas SharePoint con los respaldos documentales de cada activo.</p>
+        <span class="src">SharePoint</span>
+        <a class="btn" href="https://ferrovialchile.sharepoint.com/sites/msteams_4a8138_007044/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2Fmsteams%5F4a8138%5F007044%2FShared%20Documents%2FControl%20Documental%20de%20Activos" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card">
+        <h3>Ticketera Taller</h3>
+        <p>N° interno de cada equipo nuevo y solicitudes a taller.</p>
+        <span class="src">Netlify</span>
+        <a class="btn" href="https://ticketeraflotapesada.netlify.app/" target="_blank" rel="noopener">Abrir</a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="auto">
+    <h2 id="auto">Lo que corre solo</h2>
+    <p class="lead">Tareas programadas, hora de Chile.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Horario</th><th>Tarea</th><th>Qué hace</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="h">L-V 09:30</td><td>A · Compromisos del Equipo → Planner</td><td>Lleva a Planner los cambios pendientes del control. Nunca al revés.</td><td><span class="st">Activa</span></td></tr>
+          <tr><td class="h">L-V 09:30</td><td>B · Venta de Activos</td><td>Lee carpetas por oferente y DocuSign, registra firmas, pagos, facturas y guías, y actualiza el Plan de Venta.</td><td><span class="st">Activa</span></td></tr>
+          <tr><td class="h">L-V 09:30</td><td>C · Carga diaria EDP</td><td>Procesa EDP nuevos, completa la UF, firma los EDP en cola y actualiza Estados de Pago.</td><td><span class="st">Activa</span></td></tr>
+          <tr><td class="h">Todos los días 09:30 y 15:30</td><td>D · Arriendos ⇄ SharePoint</td><td>Importa solicitudes nuevas, lleva a SharePoint las aprobaciones/rechazos, UF y recordatorio del día.</td><td><span class="st">Activa</span></td></tr>
+          <tr><td class="h">L-V 09:07</td><td>E · Mis Pendientes de correo</td><td>Revisa la bandeja de Outlook, registra pendientes nuevos en Mis Pendientes y cierra los ya respondidos. No envía ni mueve correos.</td><td><span class="st">Activa</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead">Necesitan el computador de Sebastián (ferro1163) encendido con Claude abierto.</p>
+  </section>
+
+  <section aria-labelledby="otros">
+    <h2 id="otros">Otros artefactos</h2>
+    <div class="grid4">
+      <article class="card">
+        <h3>Arriendo LOP - Caso Alta 2026</h3>
+        <p>Presentación del caso de alta de arriendo LOP.</p>
+        <span class="src">Presentación</span>
+        <a class="btn" href="https://claude.ai/artifact/Ka1UCBxcJKSspf6wdkcbwo" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card">
+        <h3>Auditoría MULTI-IA · Gestión de Activos</h3>
+        <p>Resultado de la auditoría MULTI-IA sobre las páginas del portal.</p>
+        <span class="src">Documento</span>
+        <a class="btn" href="https://claude.ai/artifact/WTmjkh6EGNVCpKNZ6TSRZo" target="_blank" rel="noopener">Abrir</a>
+      </article>
+      <article class="card">
+        <h3>MULTI-IA 4.0 Enterprise — Análisis para Veltis</h3>
+        <p>Propuesta de arquitectura multiagente para desarrollo en Veltis.</p>
+        <span class="src">Documento</span>
+        <a class="btn" href="https://claude.ai/artifact/QfHwMhKCuXpVnKisTHoG9X" target="_blank" rel="noopener">Abrir</a>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Gerencia de Activos · Subgerencia Flota · Grupo Veltis</footer>
+</body>
+</html>
